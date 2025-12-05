@@ -1,0 +1,14 @@
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\bin\Debug\net10.0\MapaTrafico.exe
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\bin\Debug\net10.0\MapaTrafico.deps.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\bin\Debug\net10.0\MapaTrafico.runtimeconfig.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\bin\Debug\net10.0\MapaTrafico.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\bin\Debug\net10.0\MapaTrafico.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.AssemblyInfoInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.AssemblyInfo.cs
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.csproj.CoreCompileInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\refint\MapaTrafico.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\MapaTrafico.genruntimeconfig.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 3\Semana3_Grafos\MapaTrafico\obj\Debug\net10.0\ref\MapaTrafico.dll

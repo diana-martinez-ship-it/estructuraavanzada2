@@ -1,0 +1,14 @@
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\bin\Debug\net10.0\Semana4_HavelHakimi.exe
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\bin\Debug\net10.0\Semana4_HavelHakimi.deps.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\bin\Debug\net10.0\Semana4_HavelHakimi.runtimeconfig.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\bin\Debug\net10.0\Semana4_HavelHakimi.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\bin\Debug\net10.0\Semana4_HavelHakimi.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.AssemblyInfoInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.AssemblyInfo.cs
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.csproj.CoreCompileInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\refint\Semana4_HavelHakimi.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\Semana4_HavelHakimi.genruntimeconfig.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 4\Semana4_HavelHakimi\obj\Debug\net10.0\ref\Semana4_HavelHakimi.dll

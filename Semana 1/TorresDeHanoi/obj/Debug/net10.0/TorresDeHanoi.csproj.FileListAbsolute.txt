@@ -1,0 +1,14 @@
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\bin\Debug\net10.0\TorresDeHanoi.exe
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\bin\Debug\net10.0\TorresDeHanoi.deps.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\bin\Debug\net10.0\TorresDeHanoi.runtimeconfig.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\bin\Debug\net10.0\TorresDeHanoi.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\bin\Debug\net10.0\TorresDeHanoi.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.AssemblyInfoInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.AssemblyInfo.cs
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.csproj.CoreCompileInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\refint\TorresDeHanoi.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\TorresDeHanoi.genruntimeconfig.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 1\TorresDeHanoi\obj\Debug\net10.0\ref\TorresDeHanoi.dll

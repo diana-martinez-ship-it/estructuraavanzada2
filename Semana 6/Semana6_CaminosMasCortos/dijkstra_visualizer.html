@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador Dijkstra - Semana 6</title>
+    <style>
+        :root {
+            --bg-primary: #0a192f;
+            --bg-secondary: #112240;
+            --accent: #64ffda;
+            --accent-alt: #f97316;
+            --text-primary: #ccd6f6;
+            --text-secondary: #8892b0;
+            --node-default: #233554;
+            --node-visited: #22c55e;
+            --node-current: #fbbf24;
+            --node-frontier: #60a5fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+        }
+
+        .graph-container {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        #graphCanvas {
+            width: 100%;
+            height: 480px;
+            border-radius: 12px;
+        }
+
+        .controls {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .action-btn {
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .action-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .info-panel {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-secondary);
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-family: 'Courier New', monospace;
+            color: var(--accent);
+        }
+
+        .heap-visualization {
+            margin-top: 1rem;
+        }
+
+        .heap-title {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .heap-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .heap-item {
+            background: var(--node-frontier);
+            color: var(--bg-primary);
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .distances-table {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .distances-table th,
+        .distances-table td {
+            padding: 0.4rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+        }
+
+        .distances-table th {
+            background: rgba(100, 255, 218, 0.1);
+            color: var(--accent);
+        }
+
+        .dist-updated {
+            background: var(--node-current) !important;
+            color: var(--bg-primary);
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+        }
+
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        .step-counter {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>⚡ Visualizador Dijkstra</h1>
+        <p class="subtitle">Semana 6 - Caminos Más Cortos Ponderados</p>
+
+        <div class="main-grid">
+            <div class="graph-container">
+                <canvas id="graphCanvas"></canvas>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #233554; border: 2px solid #ccd6f6;"></div>
+                        <span>Sin visitar</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #fbbf24;"></div>
+                        <span>Actual</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #60a5fa;"></div>
+                        <span>En heap</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #22c55e;"></div>
+                        <span>Visitado</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <div class="step-counter">Paso: <span id="stepNum">0</span></div>
+
+                <div class="control-group">
+                    <label>Grafo</label>
+                    <select id="graphSelect" onchange="loadGraph()">
+                        <option value="urban">Mapa Urbano (A-F)</option>
+                        <option value="example">Ejemplo Semana 6</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Nodo Origen</label>
+                    <select id="sourceNode"></select>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="action-btn primary" onclick="startDijkstra()">▶ Iniciar</button>
+                    <button class="action-btn secondary" onclick="stepDijkstra()">⏭ Paso</button>
+                    <button class="action-btn secondary" onclick="pauseDijkstra()">⏸ Pausar</button>
+                    <button class="action-btn secondary" onclick="resetDijkstra()">🔄 Reset</button>
+                </div>
+
+                <div class="info-panel">
+                    <div class="info-row">
+                        <span class="info-label">Nodo Actual</span>
+                        <span class="info-value" id="currentNode">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Distancia</span>
+                        <span class="info-value" id="currentDist">-</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Visitados</span>
+                        <span class="info-value" id="visitedCount">0</span>
+                    </div>
+                </div>
+
+                <div class="heap-visualization">
+                    <div class="heap-title">🗂️ Min-Heap (Cola de Prioridad)</div>
+                    <div class="heap-items" id="heapItems"></div>
+                </div>
+
+                <table class="distances-table" id="distTable">
+                    <thead></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const graphs = {
+            urban: {
+                nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+                edges: [
+                    ['A', 'B', 2], ['A', 'C', 3],
+                    ['B', 'D', 1], ['C', 'E', 4],
+                    ['D', 'F', 5], ['E', 'F', 2]
+                ],
+                positions: {
+                    'A': { x: 100, y: 200 }, 'B': { x: 280, y: 100 },
+                    'C': { x: 280, y: 300 }, 'D': { x: 460, y: 100 },
+                    'E': { x: 460, y: 300 }, 'F': { x: 640, y: 200 }
+                }
+            },
+            example: {
+                nodes: ['A', 'B', 'C', 'D', 'E', 'F'],
+                edges: [
+                    ['A', 'B', 10], ['A', 'C', 5],
+                    ['B', 'D', 3], ['C', 'D', 2],
+                    ['C', 'E', 8], ['D', 'E', 4],
+                    ['B', 'F', 15], ['E', 'F', 7]
+                ],
+                positions: {
+                    'A': { x: 100, y: 200 }, 'B': { x: 280, y: 80 },
+                    'C': { x: 280, y: 320 }, 'D': { x: 460, y: 150 },
+                    'E': { x: 460, y: 290 }, 'F': { x: 640, y: 200 }
+                }
+            }
+        };
+
+        let currentGraph = null;
+        let distances = {};
+        let visited = new Set();
+        let heap = [];
+        let current = null;
+        let step = 0;
+        let isRunning = false;
+        let animationTimeout = null;
+        let lastUpdated = [];
+
+        const canvas = document.getElementById('graphCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth - 48;
+            canvas.height = 480;
+        }
+
+        function loadGraph() {
+            const name = document.getElementById('graphSelect').value;
+            currentGraph = graphs[name];
+
+            // Build adjacency
+            currentGraph.adj = {};
+            currentGraph.nodes.forEach(n => currentGraph.adj[n] = []);
+            currentGraph.edges.forEach(([u, v, w]) => {
+                currentGraph.adj[u].push([v, w]);
+                currentGraph.adj[v].push([u, w]);
+            });
+
+            // Update source options
+            const sourceSelect = document.getElementById('sourceNode');
+            sourceSelect.innerHTML = currentGraph.nodes.map(n => `<option value="${n}">${n}</option>`).join('');
+
+            resetDijkstra();
+        }
+
+        function drawGraph() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw edges with weights
+            ctx.lineWidth = 2;
+            currentGraph.edges.forEach(([u, v, w]) => {
+                const p1 = currentGraph.positions[u];
+                const p2 = currentGraph.positions[v];
+
+                ctx.strokeStyle = 'rgba(100,255,218,0.3)';
+                ctx.beginPath();
+                ctx.moveTo(p1.x, p1.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.stroke();
+
+                // Weight label
+                const midX = (p1.x + p2.x) / 2;
+                const midY = (p1.y + p2.y) / 2;
+                ctx.fillStyle = '#f97316';
+                ctx.font = 'bold 14px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.fillText(w, midX, midY - 8);
+            });
+
+            // Draw nodes
+            currentGraph.nodes.forEach(node => {
+                const pos = currentGraph.positions[node];
+                let color = '#233554';
+                let textColor = '#ccd6f6';
+
+                if (current === node) {
+                    color = '#fbbf24';
+                    textColor = '#0a192f';
+                } else if (visited.has(node)) {
+                    color = '#22c55e';
+                    textColor = '#0a192f';
+                } else if (heap.some(h => h[1] === node)) {
+                    color = '#60a5fa';
+                    textColor = '#0a192f';
+                }
+
+                // Node circle
+                ctx.beginPath();
+                ctx.arc(pos.x, pos.y, 28, 0, Math.PI * 2);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.strokeStyle = '#ccd6f6';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // Node label
+                ctx.fillStyle = textColor;
+                ctx.font = 'bold 16px Segoe UI';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(node, pos.x, pos.y - 5);
+
+                // Distance label
+                const dist = distances[node];
+                const distText = dist === Infinity ? '∞' : dist.toFixed(0);
+                ctx.font = '12px Segoe UI';
+                ctx.fillStyle = lastUpdated.includes(node) ? '#fbbf24' : textColor;
+                ctx.fillText(distText, pos.x, pos.y + 12);
+            });
+        }
+
+        function updateUI() {
+            document.getElementById('stepNum').textContent = step;
+            document.getElementById('currentNode').textContent = current || '-';
+            document.getElementById('currentDist').textContent = current ? distances[current] : '-';
+            document.getElementById('visitedCount').textContent = visited.size;
+
+            // Heap visualization
+            const heapDiv = document.getElementById('heapItems');
+            heapDiv.innerHTML = heap.map(([d, n]) => `<span class="heap-item">(${d}, ${n})</span>`).join('');
+
+            // Distances table
+            updateDistTable();
+        }
+
+        function updateDistTable() {
+            const table = document.getElementById('distTable');
+            const nodes = currentGraph.nodes;
+
+            let header = '<tr><th>Nodo</th>' + nodes.map(n => `<th>${n}</th>`).join('') + '</tr>';
+            let row = '<tr><td>Dist</td>' + nodes.map(n => {
+                const d = distances[n];
+                const cls = lastUpdated.includes(n) ? 'dist-updated' : '';
+                return `<td class="${cls}">${d === Infinity ? '∞' : d}</td>`;
+            }).join('') + '</tr>';
+
+            table.querySelector('thead').innerHTML = header;
+            table.querySelector('tbody').innerHTML = row;
+        }
+
+        function dijkstraStep() {
+            lastUpdated = [];
+
+            if (heap.length === 0) {
+                isRunning = false;
+                return false;
+            }
+
+            // Extract min
+            heap.sort((a, b) => a[0] - b[0]);
+            const [dist, u] = heap.shift();
+            step++;
+
+            if (visited.has(u)) {
+                return true; // Skip, already visited
+            }
+
+            current = u;
+            visited.add(u);
+
+            // Relax neighbors
+            for (const [v, weight] of currentGraph.adj[u]) {
+                if (!visited.has(v)) {
+                    const newDist = distances[u] + weight;
+                    if (newDist < distances[v]) {
+                        distances[v] = newDist;
+                        heap.push([newDist, v]);
+                        lastUpdated.push(v);
+                    }
+                }
+            }
+
+            drawGraph();
+            updateUI();
+            return true;
+        }
+
+        function startDijkstra() {
+            if (isRunning) return;
+            if (heap.length === 0 && visited.size === 0) {
+                initDijkstra();
+            }
+
+            isRunning = true;
+
+            function run() {
+                if (!isRunning) return;
+                if (dijkstraStep()) {
+                    animationTimeout = setTimeout(run, 800);
+                }
+            }
+            run();
+        }
+
+        function stepDijkstra() {
+            if (heap.length === 0 && visited.size === 0) {
+                initDijkstra();
+            }
+            dijkstraStep();
+        }
+
+        function pauseDijkstra() {
+            isRunning = false;
+            if (animationTimeout) clearTimeout(animationTimeout);
+        }
+
+        function initDijkstra() {
+            const source = document.getElementById('sourceNode').value;
+            distances = {};
+            currentGraph.nodes.forEach(n => distances[n] = Infinity);
+            distances[source] = 0;
+            heap = [[0, source]];
+            visited = new Set();
+            current = null;
+            step = 0;
+            lastUpdated = [];
+        }
+
+        function resetDijkstra() {
+            isRunning = false;
+            if (animationTimeout) clearTimeout(animationTimeout);
+            initDijkstra();
+            drawGraph();
+            updateUI();
+        }
+
+        // Initialize
+        window.addEventListener('resize', () => { resizeCanvas(); drawGraph(); });
+        resizeCanvas();
+        loadGraph();
+    </script>
+</body>
+
+</html>

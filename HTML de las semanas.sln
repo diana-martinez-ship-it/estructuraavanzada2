@@ -1,0 +1,66 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Semana 1", "Semana 1", "{2339DB9C-2F8F-FF25-BCFE-28F5D490FEF7}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Semana 5", "Semana 5", "{33D37410-A9CA-0AA7-EEA6-6E45C644110B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Semana 4", "Semana 4", "{1EC8B111-6A39-F47B-1E57-C02D6AFFCCE2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Semana 3", "Semana 3", "{2FB77CF3-8AD3-4C8B-BCF4-643BCDE15060}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PuenteDP", "Semana 1\PuenteDP\PuenteDP.csproj", "{7BAFB6FB-9204-AB20-DC69-EFFCBB304516}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TorresDeHanoi", "Semana 1\TorresDeHanoi\TorresDeHanoi.csproj", "{82548966-C1F8-92B4-0172-B11E2ECA7C48}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Semana5_ExploracionGrafos", "Semana 5\Semana5_ExploracionGrafos\Semana5_ExploracionGrafos.csproj", "{27103D4F-62C9-2E27-1F74-9D9E30C8E86F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Semana4_HavelHakimi", "Semana 4\Semana4_HavelHakimi\Semana4_HavelHakimi.csproj", "{8A061A46-EBCB-A18C-1075-2A76160EBF42}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Semana3_Grafos", "Semana3_Grafos", "{0ED92C8F-0714-13DD-7ABB-D35E0C14E5F7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MapaTrafico", "Semana 3\Semana3_Grafos\MapaTrafico\MapaTrafico.csproj", "{B6651F95-34B3-DEFD-1926-382304D76708}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7BAFB6FB-9204-AB20-DC69-EFFCBB304516}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7BAFB6FB-9204-AB20-DC69-EFFCBB304516}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7BAFB6FB-9204-AB20-DC69-EFFCBB304516}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7BAFB6FB-9204-AB20-DC69-EFFCBB304516}.Release|Any CPU.Build.0 = Release|Any CPU
+		{82548966-C1F8-92B4-0172-B11E2ECA7C48}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82548966-C1F8-92B4-0172-B11E2ECA7C48}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82548966-C1F8-92B4-0172-B11E2ECA7C48}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82548966-C1F8-92B4-0172-B11E2ECA7C48}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27103D4F-62C9-2E27-1F74-9D9E30C8E86F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27103D4F-62C9-2E27-1F74-9D9E30C8E86F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27103D4F-62C9-2E27-1F74-9D9E30C8E86F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27103D4F-62C9-2E27-1F74-9D9E30C8E86F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A061A46-EBCB-A18C-1075-2A76160EBF42}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A061A46-EBCB-A18C-1075-2A76160EBF42}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A061A46-EBCB-A18C-1075-2A76160EBF42}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A061A46-EBCB-A18C-1075-2A76160EBF42}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6651F95-34B3-DEFD-1926-382304D76708}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6651F95-34B3-DEFD-1926-382304D76708}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6651F95-34B3-DEFD-1926-382304D76708}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6651F95-34B3-DEFD-1926-382304D76708}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{7BAFB6FB-9204-AB20-DC69-EFFCBB304516} = {2339DB9C-2F8F-FF25-BCFE-28F5D490FEF7}
+		{82548966-C1F8-92B4-0172-B11E2ECA7C48} = {2339DB9C-2F8F-FF25-BCFE-28F5D490FEF7}
+		{27103D4F-62C9-2E27-1F74-9D9E30C8E86F} = {33D37410-A9CA-0AA7-EEA6-6E45C644110B}
+		{8A061A46-EBCB-A18C-1075-2A76160EBF42} = {1EC8B111-6A39-F47B-1E57-C02D6AFFCCE2}
+		{0ED92C8F-0714-13DD-7ABB-D35E0C14E5F7} = {2FB77CF3-8AD3-4C8B-BCF4-643BCDE15060}
+		{B6651F95-34B3-DEFD-1926-382304D76708} = {0ED92C8F-0714-13DD-7ABB-D35E0C14E5F7}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DCC7D631-947F-4B43-9449-4D557F03DDF3}
+	EndGlobalSection
+EndGlobal

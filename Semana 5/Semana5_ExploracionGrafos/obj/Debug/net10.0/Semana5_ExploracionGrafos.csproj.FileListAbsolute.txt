@@ -1,0 +1,14 @@
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\bin\Debug\net10.0\Semana5_ExploracionGrafos.exe
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\bin\Debug\net10.0\Semana5_ExploracionGrafos.deps.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\bin\Debug\net10.0\Semana5_ExploracionGrafos.runtimeconfig.json
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\bin\Debug\net10.0\Semana5_ExploracionGrafos.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\bin\Debug\net10.0\Semana5_ExploracionGrafos.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.AssemblyInfoInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.AssemblyInfo.cs
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.csproj.CoreCompileInputs.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\refint\Semana5_ExploracionGrafos.dll
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.pdb
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\Semana5_ExploracionGrafos.genruntimeconfig.cache
+C:\Users\obedm\OneDrive\Documentos\semanas elideidad\HTML de las semanas\HTML de las semanas\Semana 5\Semana5_ExploracionGrafos\obj\Debug\net10.0\ref\Semana5_ExploracionGrafos.dll

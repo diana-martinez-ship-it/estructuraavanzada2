@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔢 Visualizador Havel-Hakimi | Semana 4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(90deg, #00d9ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        .input-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #00d9ff;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 18px;
+            font-size: 1.1rem;
+            border: 2px solid rgba(0, 217, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #00d9ff;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d9ff, #00a8cc);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            color: #fff;
+        }
+
+        .visualization-area {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 200px;
+        }
+
+        .step-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .step-counter {
+            font-size: 1.2rem;
+            color: #00ff88;
+        }
+
+        .operation-counter {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .sequence-display {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .degree-box {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .degree-box.removing {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-color: #3498db;
+            transform: scale(1.1);
+            box-shadow: 0 0 25px rgba(52, 152, 219, 0.5);
+        }
+
+        .degree-box.decrementing {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border-color: #f39c12;
+            animation: pulse 0.3s ease;
+        }
+
+        .degree-box.zero {
+            background: rgba(0, 255, 136, 0.2);
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .degree-box.negative {
+            background: rgba(255, 0, 0, 0.3);
+            border-color: #ff4444;
+            color: #ff4444;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+        .action-text {
+            text-align: center;
+            font-size: 1.1rem;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(0, 217, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #00d9ff;
+        }
+
+        .result-message {
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-success {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.2), rgba(0, 200, 100, 0.1));
+            border: 2px solid #00ff88;
+            color: #00ff88;
+        }
+
+        .result-failure {
+            background: linear-gradient(135deg, rgba(255, 100, 100, 0.2), rgba(200, 50, 50, 0.1));
+            border: 2px solid #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        .history {
+            margin-top: 25px;
+        }
+
+        .history h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+        }
+
+        .history-item {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border-left: 3px solid #00d9ff;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .degree-box {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>🔢 Visualizador Havel-Hakimi</h1>
+            <p class="subtitle">Semana 4 - Estructuras de Datos Avanzadas | Validación de Secuencias Gráficas</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-group">
+                <label for="sequence">Secuencia de Grados:</label>
+                <input type="text" id="sequence" placeholder="Ej: 4,3,3,2,2,2,1,1" value="4,3,3,2,2,2,1,1">
+            </div>
+            <div class="buttons">
+                <button class="btn-primary" onclick="startValidation()">▶️ Validar Automático</button>
+                <button class="btn-secondary" onclick="stepNext()">⏭️ Paso Siguiente</button>
+                <button class="btn-danger" onclick="reset()">🔄 Reiniciar</button>
+            </div>
+        </section>
+
+        <section class="visualization-area">
+            <div class="step-info">
+                <span class="step-counter" id="stepCounter">Paso 0</span>
+                <span class="operation-counter" id="opCounter">Operaciones: 0</span>
+            </div>
+
+            <div class="sequence-display" id="sequenceDisplay">
+                <!-- Los grados se mostrarán aquí -->
+            </div>
+
+            <div class="action-text" id="actionText">
+                Ingresa una secuencia y presiona "Validar" o "Paso Siguiente"
+            </div>
+
+            <div id="resultMessage"></div>
+
+            <div class="stats" id="statsSection" style="display: none;">
+                <div class="stat-card">
+                    <div class="stat-value" id="statSum">0</div>
+                    <div class="stat-label">Suma de Grados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statN">0</div>
+                    <div class="stat-label">Vértices (n)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statMax">0</div>
+                    <div class="stat-label">Grado Máximo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="statSteps">0</div>
+                    <div class="stat-label">Pasos Totales</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="history" id="historySection" style="display: none;">
+            <h3>📜 Historial de Pasos</h3>
+            <div id="historyList"></div>
+        </section>
+
+        <footer>
+            <p>Algoritmo de Havel-Hakimi | Complejidad: O(n² log n)</p>
+            <p>Estructuras de Datos Avanzadas © 2025</p>
+        </footer>
+    </div>
+
+    <script>
+        // Estado del algoritmo
+        let state = {
+            sequence: [],
+            originalSequence: [],
+            step: 0,
+            operations: 0,
+            isRunning: false,
+            isComplete: false,
+            history: []
+        };
+
+        // Parsear secuencia del input
+        function parseSequence(input) {
+            return input.split(',')
+                .map(s => parseInt(s.trim()))
+                .filter(n => !isNaN(n));
+        }
+
+        // Renderizar secuencia visualmente
+        function renderSequence(highlightRemoving = -1, highlightDecrement = []) {
+            const display = document.getElementById('sequenceDisplay');
+            display.innerHTML = '';
+
+            state.sequence.forEach((deg, i) => {
+                const box = document.createElement('div');
+                box.className = 'degree-box';
+                box.textContent = deg;
+
+                if (i === highlightRemoving) {
+                    box.classList.add('removing');
+                } else if (highlightDecrement.includes(i)) {
+                    box.classList.add('decrementing');
+                } else if (deg === 0) {
+                    box.classList.add('zero');
+                } else if (deg < 0) {
+                    box.classList.add('negative');
+                }
+
+                display.appendChild(box);
+            });
+        }
+
+        // Actualizar estadísticas
+        function updateStats() {
+            const sum = state.originalSequence.reduce((a, b) => a + b, 0);
+            document.getElementById('statSum').textContent = sum;
+            document.getElementById('statN').textContent = state.originalSequence.length;
+            document.getElementById('statMax').textContent = Math.max(...state.originalSequence);
+            document.getElementById('statSteps').textContent = state.step;
+            document.getElementById('statsSection').style.display = 'grid';
+        }
+
+        // Añadir entrada al historial
+        function addHistory(text) {
+            state.history.push(`Paso ${state.step}: ${text}`);
+            const historySection = document.getElementById('historySection');
+            historySection.style.display = 'block';
+
+            const historyList = document.getElementById('historyList');
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            item.textContent = `Paso ${state.step}: ${text}`;
+            historyList.appendChild(item);
+        }
+
+        // Inicializar algoritmo
+        function initAlgorithm() {
+            const input = document.getElementById('sequence').value;
+            state.sequence = parseSequence(input);
+            state.originalSequence = [...state.sequence];
+            state.step = 0;
+            state.operations = 0;
+            state.isComplete = false;
+            state.history = [];
+
+            document.getElementById('historyList').innerHTML = '';
+            document.getElementById('resultMessage').innerHTML = '';
+
+            // Ordenar descendente
+            state.sequence.sort((a, b) => b - a);
+            state.operations++;
+
+            renderSequence();
+            updateStats();
+
+            // Verificaciones iniciales
+            const sum = state.sequence.reduce((a, b) => a + b, 0);
+            if (sum % 2 !== 0) {
+                showResult(false, `Suma de grados (${sum}) es impar → No es gráfica`);
+                state.isComplete = true;
+                return false;
+            }
+
+            if (state.sequence.length > 0 && state.sequence[0] >= state.sequence.length) {
+                showResult(false, `Grado máximo (${state.sequence[0]}) ≥ n (${state.sequence.length}) → No es gráfica`);
+                state.isComplete = true;
+                return false;
+            }
+
+            document.getElementById('actionText').textContent =
+                `Secuencia ordenada: [${state.sequence.join(', ')}] | Suma: ${sum} (par ✓)`;
+
+            return true;
+        }
+
+        // Ejecutar un paso del algoritmo
+        async function executeStep() {
+            if (state.isComplete) return false;
+
+            state.step++;
+            document.getElementById('stepCounter').textContent = `Paso ${state.step}`;
+
+            // Si todos son cero → gráfica
+            if (state.sequence.every(d => d === 0)) {
+                showResult(true, 'Todos los grados son cero → ¡Es Gráfica!');
+                addHistory('Todos ceros → Gráfica');
+                state.isComplete = true;
+                return false;
+            }
+
+            // Si la secuencia está vacía → gráfica
+            if (state.sequence.length === 0) {
+                showResult(true, 'Secuencia reducida completamente → ¡Es Gráfica!');
+                addHistory('Secuencia vacía → Gráfica');
+                state.isComplete = true;
+                return false;
+            }
+
+            const d1 = state.sequence[0];
+
+            // Si d1 es 0 → gráfica
+            if (d1 === 0) {
+                showResult(true, 'Mayor grado es 0 → ¡Es Gráfica!');
+                addHistory('d1 = 0 → Gráfica');
+                state.isComplete = true;
+                return false;
+            }
+
+            // Si d1 > elementos restantes → no gráfica
+            if (d1 > state.sequence.length - 1) {
+                showResult(false, `d1 (${d1}) > elementos restantes (${state.sequence.length - 1}) → No es gráfica`);
+                addHistory(`d1=${d1} > restantes → No gráfica`);
+                state.isComplete = true;
+                renderSequence(0, []);
+                return false;
+            }
+
+            // Mostrar elemento a eliminar
+            renderSequence(0, []);
+            document.getElementById('actionText').textContent =
+                `Eliminando d1=${d1}, restando 1 de los siguientes ${d1} elementos...`;
+            await sleep(600);
+
+            // Eliminar d1
+            state.sequence.shift();
+            state.operations++;
+
+            // Marcar elementos a decrementar
+            const decrementIndices = Array.from({ length: d1 }, (_, i) => i);
+            renderSequence(-1, decrementIndices);
+            await sleep(600);
+
+            // Decrementar
+            for (let i = 0; i < d1; i++) {
+                state.sequence[i]--;
+                state.operations++;
+
+                if (state.sequence[i] < 0) {
+                    renderSequence();
+                    showResult(false, `Grado negativo detectado → No es gráfica`);
+                    addHistory(`Grado negativo → No gráfica`);
+                    state.isComplete = true;
+                    return false;
+                }
+            }
+
+            renderSequence();
+            await sleep(400);
+
+            // Reordenar
+            state.sequence.sort((a, b) => b - a);
+            state.operations++;
+
+            renderSequence();
+            addHistory(`[${state.sequence.join(',')}] tras eliminar d1=${d1}`);
+
+            document.getElementById('actionText').textContent =
+                `Secuencia reordenada: [${state.sequence.join(', ')}]`;
+            document.getElementById('opCounter').textContent = `Operaciones: ${state.operations}`;
+            document.getElementById('statSteps').textContent = state.step;
+
+            return true;
+        }
+
+        // Mostrar resultado final
+        function showResult(isGraphical, message) {
+            const resultDiv = document.getElementById('resultMessage');
+            resultDiv.className = `result-message ${isGraphical ? 'result-success' : 'result-failure'}`;
+            resultDiv.textContent = isGraphical ?
+                `✓ ${message}` :
+                `✗ ${message}`;
+            state.isComplete = true;
+        }
+
+        // Helper para pausas
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // Iniciar validación automática
+        async function startValidation() {
+            if (state.isRunning) return;
+            state.isRunning = true;
+
+            if (!initAlgorithm()) {
+                state.isRunning = false;
+                return;
+            }
+
+            await sleep(500);
+
+            while (!state.isComplete) {
+                const continueRunning = await executeStep();
+                if (!continueRunning) break;
+                await sleep(800);
+            }
+
+            state.isRunning = false;
+        }
+
+        // Ejecutar un solo paso
+        async function stepNext() {
+            if (state.isRunning) return;
+
+            if (state.step === 0 && !state.isComplete) {
+                if (!initAlgorithm()) return;
+                await sleep(300);
+            }
+
+            if (!state.isComplete) {
+                await executeStep();
+            }
+        }
+
+        // Reiniciar
+        function reset() {
+            state = {
+                sequence: [],
+                originalSequence: [],
+                step: 0,
+                operations: 0,
+                isRunning: false,
+                isComplete: false,
+                history: []
+            };
+
+            document.getElementById('sequenceDisplay').innerHTML = '';
+            document.getElementById('actionText').textContent =
+                'Ingresa una secuencia y presiona "Validar" o "Paso Siguiente"';
+            document.getElementById('resultMessage').innerHTML = '';
+            document.getElementById('stepCounter').textContent = 'Paso 0';
+            document.getElementById('opCounter').textContent = 'Operaciones: 0';
+            document.getElementById('statsSection').style.display = 'none';
+            document.getElementById('historySection').style.display = 'none';
+            document.getElementById('historyList').innerHTML = '';
+        }
+
+        // Enter para iniciar
+        document.getElementById('sequence').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                reset();
+                startValidation();
+            }
+        });
+    </script>
+</body>
+
+</html>
